@@ -1,0 +1,70 @@
+/* ============ ANIMATIONS ============ */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translate(-50%, -50%) translateY(0); } 50% { transform: translate(-50%, -50%) translateY(-14px); } }
+@keyframes scroll-dot { 0% { transform: translateX(-50%) translateY(0); opacity: 1; } 100% { transform: translateX(-50%) translateY(14px); opacity: 0; } }
+@keyframes msg-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes glitch-shift {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -2px); }
+  80% { transform: translate(1px, 1px); }
+}
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+/* Glitch hover on hero name */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; inset: 0; opacity: 0;
+}
+.glitch:hover::before { opacity: 0.8; color: var(--accent); animation: glitch-shift 0.3s infinite; clip-path: inset(20% 0 60% 0); }
+.glitch:hover::after { opacity: 0.8; color: var(--accent-3); animation: glitch-shift 0.3s infinite reverse; clip-path: inset(60% 0 20% 0); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 0.15s; }
+.reveal.delay-2 { transition-delay: 0.3s; }
+.reveal.delay-3 { transition-delay: 0.45s; }
+
+/* Magnetic buttons */
+.magnetic { transition: transform 0.3s var(--ease); }
+
+/* 3D tilt */
+.tilt-card { transform-style: preserve-3d; transition: transform 0.4s var(--ease); will-change: transform; }
+
+/* Skill fill animation when visible */
+.skill-fill.animated { width: var(--level, 0%); }
+
+/* Nav link active glow */
+.nav-links a.active { text-shadow: 0 0 12px rgba(0,229,255,0.5); }
+
+/* Hero name entrance */
+.hero-name .glitch { animation: hero-in 1s var(--ease) both; }
+.hero-name .glitch:nth-child(2) { animation-delay: 0.15s; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(40px) rotateX(30deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+
+/* Typing cursor */
+#typedRole::after { content: '▌'; color: var(--accent); animation: blink 0.8s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Timeline line draw */
+.timeline::before { transform-origin: top; animation: line-draw 1.5s var(--ease) both; }
+@keyframes line-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Chat window entrance */
+.chat-window { animation: modal-in 0.3s var(--ease); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
